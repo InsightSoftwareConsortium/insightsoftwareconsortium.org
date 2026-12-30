@@ -47,48 +47,31 @@ donations to NumFOCUS are tax-deductible as allowed by law. As with any
 donation, you should consult with your personal tax adviser or the IRS about
 your particular tax situation.
 
-## Website Features
-
-- Material UI Framework
-- Roboto Typeface (self hosted)
-- SEO
-- Offline Support
-- Based on Gatsby Default Starter
-
 ## Development
 
-1. **Install [Node.js](https://nodejs.org/).**
+The site is plain HTML, CSS and JavaScript. A short [Node.js](https://nodejs.org/) script, with no
+dependencies to install, assembles the pages.
 
-2. **Clone and install dependencies.**
-
-    ```sh
-    git clone https://github.com/InsightSoftwareConsortium/insightsoftwareconsortium.org
-    cd insightsoftwareconsortium.org
-    npm ci
-    ```
-
-If you encounter the error:
-
-```
-Error: ENOSPC: System limit for number of file watchers reached,
+```sh
+git clone https://github.com/InsightSoftwareConsortium/insightsoftwareconsortium.org
+cd insightsoftwareconsortium.org
+npm run build   # writes the site to public/
+npm test        # builds, then checks internal links and the bibliography parser
+npm start       # builds, then serves http://localhost:8000 (needs Python 3)
 ```
 
-[Run](https://github.com/gatsbyjs/gatsby/issues/11406):
+Run `npm run build` again after an edit, then reload the page.
 
-```
-echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
-```
+| To change                          | Edit                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| A page's text                      | `src/pages/<page>.html`                                                              |
+| The menu, footer or `<head>`       | `src/layout.html`                                                                    |
+| Colors, fonts, spacing             | `static/style.css`                                                                   |
+| The citations list                 | `static/citations-visualization/ITKBibliography.bib`                                 |
+| How citations are displayed        | `src/bibliography.js` (HTML), `static/citations.js` (search and sorting)             |
 
-3.  **Start developing.**
+To add a page, create `src/pages/<page>.html` with a `<title>` on the first line followed by the
+page's content, and link to it from the menu in `src/layout.html`. It is served at `/<page>/`.
 
-    ```sh
-    npm run develop
-    ```
-
-4.  **Open the source code and start editing!**
-
-    Your site is now running at `http://localhost:8000`!
-
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
-
-    Open the `<project-name>` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+To add meeting notes, put the PDF in `static/notes/` and link to it from
+`src/pages/meeting-notes.html`. Everything in `static/` is copied to the site as is.

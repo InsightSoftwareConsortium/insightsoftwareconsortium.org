@@ -1,0 +1,460 @@
+:root {
+  --text: rgb(0 0 0 / 87%);
+  --muted: rgb(0 0 0 / 54%);
+  --line: rgb(0 0 0 / 12%);
+  --shade: rgb(0 0 0 / 4%);
+  --link: #556cd6;
+  --gap: 1.45rem;
+  --bar-height: 64px;
+  --menu-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font: 112.5%/1.5 Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: white;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+main,
+footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.0875rem;
+}
+
+main {
+  padding-top: calc(var(--bar-height) + 36px);
+}
+
+footer {
+  padding-block: 30px var(--gap);
+  font-size: 0.875rem;
+}
+
+/* Text */
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.35em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2.125rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h1:has(+ hr),
+h2:has(+ hr) {
+  margin-bottom: 0;
+}
+
+* + h2 {
+  margin-top: 2.5rem;
+}
+
+* + h3 {
+  margin-top: 2rem;
+}
+
+hr {
+  margin: 0 0 var(--gap);
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+hr + h2 {
+  margin-top: 0;
+}
+
+p,
+ul,
+pre {
+  margin: 0 0 var(--gap);
+}
+
+ul {
+  padding-left: var(--gap);
+}
+
+li {
+  margin-bottom: calc(var(--gap) / 2);
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer a {
+  color: black;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  padding: var(--gap);
+  overflow: auto;
+  background: var(--shade);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.centered {
+  display: block;
+  margin-bottom: var(--gap);
+  text-align: center;
+}
+
+/* Top bar and slide-out menu */
+
+.app-bar {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--bar-height);
+  padding: 0 24px;
+  color: white;
+  background: linear-gradient(to right, #23408f, #6b90eb);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.app-bar button,
+.menu button {
+  display: flex;
+  padding: 12px;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.app-bar button {
+  margin-left: -12px;
+}
+
+.app-bar button:hover,
+.menu button:hover {
+  background: rgb(128 128 128 / 20%);
+}
+
+.app-bar svg,
+.menu svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--menu-width);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--text);
+  transform: translateX(-100%);
+  transition:
+    transform 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.menu:popover-open {
+  transform: none;
+}
+
+@starting-style {
+  .menu:popover-open {
+    transform: translateX(-100%);
+  }
+}
+
+/* Keep the site name visible beside the open menu. */
+body:has(.menu:popover-open) .app-bar {
+  padding-left: calc(var(--menu-width) + 24px);
+}
+
+body:has(.menu:popover-open) .app-bar button {
+  display: none;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--bar-height);
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.menu ul {
+  padding: 0;
+  list-style: none;
+}
+
+.menu li,
+.menu ul ul {
+  margin: 0;
+}
+
+.menu li > a,
+.menu li > span {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  padding: 12px 16px;
+  color: inherit;
+}
+
+.menu li > a:hover {
+  background: var(--shade);
+  text-decoration: none;
+}
+
+.menu li li > a {
+  padding-left: 32px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.menu li svg {
+  color: var(--muted);
+}
+
+/* Home page */
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero > div {
+  flex: 1;
+}
+
+.hero > img {
+  flex: none;
+}
+
+/* Citations page */
+
+.chart {
+  margin: 0 0 var(--gap);
+  overflow-x: auto;
+}
+
+.chart-years {
+  display: flex;
+  min-width: 700px;
+}
+
+.chart-year {
+  flex: 1;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 300px;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid black;
+}
+
+.chart-bar > span {
+  border: 1px solid white;
+}
+
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.chart figcaption span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  background: var(--type-color);
+}
+
+.chart-bar > span {
+  background: var(--type-color);
+}
+
+.chart span {
+  --type-color: #e33;
+}
+
+.chart .inproceedings {
+  --type-color: #65656f;
+}
+
+.chart .article {
+  --type-color: #36a;
+}
+
+.chart .inbook {
+  --type-color: #cc5;
+}
+
+.chart .phdthesis {
+  --type-color: #928;
+}
+
+.chart .unpublished {
+  --type-color: #eae;
+}
+
+.chart .mastersthesis {
+  --type-color: #eea;
+}
+
+.chart .techreport {
+  --type-color: #b77;
+}
+
+.publications {
+  width: 100%;
+  margin: var(--gap) 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.publications th {
+  padding: 3px 10px;
+  border-block: 1px solid black;
+}
+
+.publications th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.publications [aria-sort='ascending'] button::after {
+  content: ' ▲';
+}
+
+.publications [aria-sort='descending'] button::after {
+  content: ' ▼';
+}
+
+.publications td {
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+.publications td:not(:last-child) {
+  overflow-wrap: normal;
+}
+
+.publications tbody tr:nth-child(odd of :not([hidden])) {
+  background: #eee;
+}
+
+.publications summary {
+  width: fit-content;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.publications pre {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  background: white;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --bar-height: 56px;
+  }
+
+  html {
+    font-size: 100%;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Put the two logos side by side above the heading. */
+  .hero {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero > div {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .publications td,
+  .publications th {
+    padding-inline: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    transition: none;
+  }
+}
