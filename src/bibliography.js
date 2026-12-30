@@ -145,7 +145,7 @@ function renderCitation(entry) {
   const url = findUrl(entry)
   return joinPresent(
     [
-      `${names(entry.author || entry.editor)} (${year(entry)}).`,
+      `${names(entry.author || entry.editor)} (${escapeHtml(year(entry))}).`,
       isBook ? `<em>${title}</em>.` : `${title}.`,
       details && `${details}.`,
       url &&

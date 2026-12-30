@@ -44,6 +44,12 @@ year = 2014
   assert.equal(latexToText(entries[1].title), 'Gödel')
 })
 
+test('markup in any field is escaped', () => {
+  const fields = ['author', 'title', 'journal', 'volume', 'number', 'pages', 'address', 'year', 'url']
+  const source = fields.map((name) => `${name} = {http://<img src="x">}`).join(',\n')
+  assert.doesNotMatch(renderBibliography(parseBibtex(`@article{key,\n${source}\n}`)), /<img/)
+})
+
 test('citations link to a web URL, else to the DOI, else to nothing', () => {
   const link = (fields) =>
     renderBibliography(parseBibtex(`@article{key,\n${fields}\n}`)).match(/<a href="([^"]*)"/)?.[1]
