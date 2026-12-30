@@ -4,10 +4,6 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/eb97a4fa-5a24-41f7-995c-affeb811763c/deploy-status)](https://app.netlify.com/sites/insightsoftwareconsortium/deploys)
 [![Powered by NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](http://numfocus.org)
 
-Fleek hosted:
-
-  https://isc.on.fleek.co/
-
 Netlify hosted:
 
   https://insightsoftwareconsortium.netlify.com
