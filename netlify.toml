@@ -1,4 +1,0 @@
-# Overrides the build command in the Netlify dashboard, which is still `gatsby build`.
-[build]
-  command = "npm run build"
-  publish = "public"
